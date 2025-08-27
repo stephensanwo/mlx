@@ -1,0 +1,90 @@
+# Inference configuration for MLX CLI
+inference:
+  # Default generation parameters
+  generation:
+    max_tokens: 512
+    temperature: 0.7
+    top_p: 0.9
+    top_k: 40
+    repetition_penalty: 1.1
+    stop_sequences: []
+    
+  # Performance settings
+  performance:
+    compile: true
+    warmup: true
+    cache_size: 2048
+    use_metal: true
+    lazy_loading: true
+    
+  # Memory management
+  memory:
+    clear_cache_after: 5  # Clear cache after N generations
+    gc_threshold: 0.8     # Trigger GC when memory usage > 80%
+    auto_unload: false    # Auto-unload models when memory is low
+    memory_warning_threshold: 0.9  # Warn when memory usage > 90%
+    
+  # CLI specific settings
+  cli:
+    default_format: "pretty"  # Options: pretty, json, text
+    show_progress: true
+    show_stats: true
+    auto_load_model: true
+    save_chat_history: true
+    history_file: "chat_history.json"
+    
+  # Streaming settings
+  streaming:
+    chunk_size: 1
+    buffer_size: 1024
+    timeout: 30
+    
+  # Logging
+  logging:
+    level: "INFO"
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    file: "mlx_cli.log"
+    max_size: "10MB"
+    backup_count: 3
+    
+  # Chat settings
+  chat:
+    max_history: 10  # Keep last N exchanges in context
+    system_prompts:
+      default: "prompts/default.md"
+      coding: "prompts/coding.md"
+      creative: "prompts/creative.md"
+      academic: "prompts/academic.md"
+    
+  # Benchmark settings
+  benchmark:
+    default_prompts:
+      - "Explain the concept of machine learning in simple terms."
+      - "Write a Python function to calculate fibonacci numbers."
+      - "What are the main differences between CPU and GPU?"
+      - "Describe the process of photosynthesis."
+      - "How does a transformer neural network work?"
+      - "Write a haiku about artificial intelligence."
+      - "Explain quantum computing to a 10-year-old."
+      - "What are the benefits of renewable energy?"
+      - "Describe the water cycle in detail."
+      - "How does encryption work in cybersecurity?"
+    timeout: 120
+    max_tokens: 256
+    
+  # Model loading presets
+  presets:
+    fast:
+      compile: false
+      warmup: false
+      memory_fraction: 0.7
+      
+    balanced:
+      compile: true
+      warmup: true
+      memory_fraction: 0.8
+      
+    maximum:
+      compile: true
+      warmup: true
+      memory_fraction: 0.9 

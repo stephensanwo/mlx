@@ -1,0 +1,59 @@
+# Directories to ignore completely
+arc/
+.venv/
+
+# Model files - ignore large weight files but keep configs
+models/**/*.safetensors
+models/**/*.safetensors.index.json
+models/**/model-*.safetensors
+models/**/*.bin
+models/**/*.pt
+models/**/*.ckpt
+models/**/.cache/
+
+# Keep these essential model files (they're small and useful)
+!models/**/config.json
+!models/**/tokenizer.json
+!models/**/tokenizer_config.json
+!models/**/special_tokens_map.json
+!models/**/added_tokens.json
+!models/**/vocab.json
+!models/**/merges.txt
+!models/**/README.md
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+
+# Logs
+*.log
+mlx_cli.log
+
+
+history/
+
+quantized_models/
+adapters/
+techflow_data/
+models/
+
+*.safetensors

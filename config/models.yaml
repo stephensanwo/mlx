@@ -1,0 +1,138 @@
+# Model configurations for MLX inference
+# 
+# Model Sources:
+# - hf_repo: Original HuggingFace models (higher precision, requires conversion)
+# - mlx_repo: Pre-converted MLX models (faster download, pre-quantized)
+#
+# The system will try mlx_repo first, then fall back to hf_repo with conversion
+# Set prefer_source to control this behavior globally or per-model
+
+# Global preference (can be overridden per model)
+preferences:
+  default_source: "mlx"  # Options: "mlx", "hf", "auto"
+  allow_fallback: true   # Try other source if preferred fails
+
+models:
+  qwen-32b:
+    name: "Qwen2.5-32B-Instruct"
+    hf_repo: "Qwen/Qwen2.5-32B-Instruct"
+    mlx_repo: "mlx-community/Qwen2.5-32B-Instruct-4bit"
+    prefer_source: "mlx"  # Override global preference for this model
+    quantization:
+      bits: 4
+      group_size: 64
+    context_length: 32768
+    optimal_batch_size: 1
+    memory_fraction: 0.85
+    description: "High-quality 32B parameter model with strong reasoning capabilities"
+    
+  qwen-32b-hq:  # High-quality variant
+    name: "Qwen2.5-32B-Instruct (High Quality)"
+    hf_repo: "Qwen/Qwen2.5-32B-Instruct"
+    prefer_source: "hf"  # Force HF model with custom quantization
+    quantization:
+      bits: 8  # Higher precision
+      group_size: 32
+    context_length: 32768
+    optimal_batch_size: 1
+    memory_fraction: 0.90
+    description: "High-quality variant with 8-bit quantization for better accuracy"
+    
+  mixtral-8x7b:
+    name: "Mixtral-8x7B-Instruct"
+    hf_repo: "mistralai/Mixtral-8x7B-Instruct-v0.1"
+    mlx_repo: "mlx-community/Mixtral-8x7B-Instruct-v0.1-4bit"
+    quantization:
+      bits: 4
+      group_size: 128
+    context_length: 32768
+    optimal_batch_size: 1
+    memory_fraction: 0.90
+    description: "Mixture-of-experts model with excellent performance"
+    
+  llama-8b:
+    name: "Llama-3.1-8B-Instruct"
+    hf_repo: "meta-llama/Llama-3.1-8B-Instruct"
+    mlx_repo: "mlx-community/Meta-Llama-3.1-8B-Instruct-8bit"
+    quantization:
+      bits: 8
+      group_size: 32
+    context_length: 8192
+    optimal_batch_size: 2
+    memory_fraction: 0.70
+    description: "Fast and efficient 8B model from Meta"
+    
+  phi-3-medium:
+    name: "Phi-3-medium-14B"
+    hf_repo: "microsoft/Phi-3-medium-14B-instruct"
+    mlx_repo: "mlx-community/Phi-3-medium-4k-instruct-4bit"
+    quantization:
+      bits: 4
+      group_size: 64
+    context_length: 4096
+    optimal_batch_size: 2
+    memory_fraction: 0.60
+    description: "Microsoft's efficient 14B model"
+
+  deepseek-coder:
+    name: "DeepSeek-Coder-33B"
+    hf_repo: "deepseek-ai/deepseek-coder-33b-instruct"
+    mlx_repo: "mlx-community/deepseek-coder-33b-instruct-4bit"
+    quantization:
+      bits: 4
+      group_size: 64
+    context_length: 16384
+    optimal_batch_size: 1
+    memory_fraction: 0.85
+    description: "Specialized coding model with excellent programming capabilities"
+
+  gemma-7b:
+    name: "Gemma-7B-Instruct"
+    hf_repo: "google/gemma-7b-it"
+    mlx_repo: "mlx-community/gemma-7b-it-4bit"
+    quantization:
+      bits: 4
+      group_size: 64
+    context_length: 8192
+    optimal_batch_size: 2
+    memory_fraction: 0.65
+    description: "Google's Gemma model with good general capabilities"
+
+  mistral-7b:
+    name: "Mistral-7B-Instruct"
+    hf_repo: "mistralai/Mistral-7B-Instruct-v0.1"
+    mlx_repo: "mlx-community/Mistral-7B-Instruct-v0.1-4bit"
+    quantization:
+      bits: 4
+      group_size: 64
+    context_length: 8192
+    optimal_batch_size: 2
+    memory_fraction: 0.60
+    description: "Fast and efficient 7B model from Mistral"
+
+# Model selection priority for auto-selection
+priority:
+  - qwen-32b
+  - mixtral-8x7b
+  - deepseek-coder
+  - phi-3-medium
+  - llama-8b
+  - gemma-7b
+  - mistral-7b
+
+# Hardware-specific recommendations
+hardware_profiles:
+  m1_max_32gb:
+    recommended_models: ["qwen-32b", "mixtral-8x7b", "deepseek-coder"]
+    max_memory_fraction: 0.85
+    optimal_quantization: 4
+    
+  m1_pro_16gb:
+    recommended_models: ["llama-8b", "phi-3-medium", "gemma-7b"]
+    max_memory_fraction: 0.80
+    optimal_quantization: 8
+    
+  m2_ultra_64gb:
+    recommended_models: ["qwen-32b-hq", "mixtral-8x7b", "deepseek-coder"]
+    max_memory_fraction: 0.90
+    optimal_quantization: 8 
